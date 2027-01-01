@@ -1,5 +1,5 @@
 /* GREMER Hub za iPhone: lupina se odpre tudi brez povezave. Klici v bazo gredo mimo. */
-const P='gremer-hub-ios-',C=P+'a4cfbd73a2',F=['./','manifest.webmanifest','ikona-192.png','ikona-512.png'];
+const P='gremer-hub-ios-',C=P+'b904cb46dc',F=['./','manifest.webmanifest','ikona-192.png','ikona-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
