@@ -59,7 +59,7 @@ if(window.__HUB_APP)window.addEventListener('storage',function(e){if(e.key===K&&
 /* Zagon. ?app=ime odpre aplikacijo iz shrambe na tem računalniku; brez tega se odpre Hub. Oboje v najnovejši preneseni različici. */
 (function(){var KODA=41,app=new URLSearchParams(location.search).get('app');if(window.__HUB_ODPRT)return;
 var pisi=function(h){window.__HUB_ODPRT=1;document.open();document.write(h);document.close();if(app){__hubNazaj();addEventListener('load',function(){__hubNazaj()})}};
-if(!app){return;GH.beri('hub').then(function(z){if(z&&z.koda>KODA)pisi(z.html)}).catch(function(){});return}
+if(!app){GH.beri('hub-splet').then(function(z){if(z&&z.koda>KODA)pisi(z.html)}).catch(function(){});return}
 document.documentElement.style.visibility='hidden';window.__HUB_APP=app;
 var napaka=function(t){document.documentElement.style.visibility='';document.title='GREMER Hub';document.body.textContent='';var p=document.createElement('p');p.style.cssText='max-width:560px;margin:60px auto;padding:0 20px';p.textContent=t;document.body.appendChild(p)};
 var jeHtml=function(z){return z&&/<\/html>/i.test(z.html)};
@@ -119,9 +119,9 @@ async function db(pot,o={}){const r=await fetch(SB_URL+'/rest/v1/'+pot,{...o,cac
 let tece=false,zadnjic=0;
 async function posodobi(){if(tece||!ses()||Date.now()-zadnjic<60000)return;tece=true;zadnjic=Date.now();try{
   const L=await db('izdaje?select=app,koda,verzija&order=koda.desc&limit=1000'),nov=new Map();for(const x of L)if(!nov.has(x.app))nov.set(x.app,x);
-  let hub=false;for(const a of [...APL.map(x=>x[2]).filter(u=>!prog(u))]){const x=nov.get(a);if(!x||x.koda<=(a==='hub'?Math.max(41,(mam.hub||{}).koda||0):(mam[a]||{}).koda||0))continue;
-    if(a!=='hub'&&!sme(a))continue;$('st').textContent='Prenašam novo različico: '+(a==='hub'?'Hub':APL.find(y=>y[2]===a)[0])+' '+x.verzija+' …';
-    const h=((await db('izdaje?select=html&app=eq.'+a+'&koda=eq.'+x.koda))[0]||{}).html;if(!h||!/<\/html>/i.test(h))continue;await GH.pisi({app:a,koda:x.koda,verzija:x.verzija,html:h});mam[a]=x;plosce();if(a==='hub')hub=true}
+  let hub=false;for(const a of ['hub-splet',...APL.map(x=>x[2]).filter(u=>!prog(u))]){const x=nov.get(a);if(!x||x.koda<=(a==='hub-splet'?Math.max(41,(mam['hub-splet']||{}).koda||0):(mam[a]||{}).koda||0))continue;
+    if(a!=='hub-splet'&&!sme(a))continue;$('st').textContent='Prenašam novo različico: '+(a==='hub-splet'?'Hub':APL.find(y=>y[2]===a)[0])+' '+x.verzija+' …';
+    const h=((await db('izdaje?select=html&app=eq.'+a+'&koda=eq.'+x.koda))[0]||{}).html;if(!h||!/<\/html>/i.test(h))continue;await GH.pisi({app:a,koda:x.koda,verzija:x.verzija,html:h});mam[a]=x;plosce();if(a==='hub-splet')hub=true}
   $('st').textContent=hub?'Na voljo je nova različica Huba. Zapri ga in odpri znova.':'Vse aplikacije so posodobljene.'
  }catch(x){$('st').textContent=navigator.onLine===false?'Ni povezave z internetom. Aplikacije se odprejo v zadnji preneseni različici.':'Posodobitev ni bilo mogoče preveriti. '+x.message}finally{tece=false}}
 async function pravice(){const m=(ses()||{}).email||'';try{const z=JSON.parse(localStorage.getItem(KP));if(z&&z.m===m)JAZ=z.j}catch(e){}
