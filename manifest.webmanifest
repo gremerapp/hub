@@ -1,0 +1,22 @@
+{
+ "name": "GREMER Hub",
+ "short_name": "GREMER Hub",
+ "lang": "sl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2f5f4",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
